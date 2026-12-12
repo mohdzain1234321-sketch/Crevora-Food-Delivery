@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu — Crevora Artisan Street Kitchen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --terracotta: #A8380B;
+            --terracotta-dark: #7A2303;
+            --cream: #FAF5E8;
+            --cream-deep: #F3ECDA;
+            --ink: #1C1815;
+            --ink-muted: #5C534A;
+            --veg-green: #1E7E34;
+            --nonveg-red: #C0392B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+            padding-bottom: 90px;
+        }
+
+        /* ================= FROSTED EDITORIAL NAVBAR ================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(250, 245, 232, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: var(--ink);
+            box-shadow: 0 6px 26px rgba(28, 24, 21, 0.08);
+            border-bottom: 1px solid rgba(28, 24, 21, 0.08);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .brand-wordmark {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .brand-wordmark strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .brand-wordmark span {
+            font-size: 9.5px;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+            opacity: 0.78;
+            margin-top: 3px;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pill-cta {
+            border: 1.5px solid var(--ink);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--ink);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .pill-cta:hover {
+            background: var(--ink);
+            color: var(--cream);
+        }
+
+        .cart-btn {
+            background: var(--terracotta);
+            color: #FFF8F0;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 16px rgba(168, 56, 11, 0.28);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .cart-btn:hover {
+            background: var(--terracotta-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ================= RESTAURANT HEADER BANNER ================= */
+        .restaurant-hero {
+            margin-top: 72px;
+            background: radial-gradient(circle at 80% 40%, #C44614 0%, var(--terracotta) 55%, var(--terracotta-dark) 100%);
+            color: #FFF8F0;
+            padding: 52px 6% 58px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restaurant-hero-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #FFD6BA;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-4px);
+            color: #FFF8F0;
+        }
+
+        .rest-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 4.8vw, 56px);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 12px;
+        }
+
+        .rest-cuisine {
+            font-size: 16px;
+            color: rgba(255, 248, 240, 0.9);
+            margin-bottom: 20px;
+        }
+
+        .rest-meta-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .meta-pill {
+            background: rgba(28, 24, 21, 0.28);
+            border: 1px solid rgba(255, 248, 240, 0.25);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rest-banner-photo {
+            width: 100%;
+            height: 230px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 3px solid rgba(255, 248, 240, 0.35);
+            box-shadow: 0 24px 48px rgba(24, 6, 0, 0.45);
+        }
+
+        .rest-banner-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ================= MENU FILTER & SEARCH BAR ================= */
+        .menu-container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 36px 24px;
+        }
+
+        .filter-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            background: #FFFFFF;
+            padding: 16px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(28, 24, 21, 0.06);
+            border: 1px solid rgba(28, 24, 21, 0.07);
+            margin-bottom: 34px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: var(--cream);
+            color: var(--ink);
+            border: 1.5px solid transparent;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--terracotta);
+            color: #FFF8F0;
+            box-shadow: 0 6px 14px rgba(168, 56, 11, 0.22);
+        }
+
+        .menu-search {
+            display: flex;
+            align-items: center;
+            background: var(--cream);
+            border-radius: 30px;
+            padding: 4px 16px;
+            min-width: 280px;
+            border: 1px solid rgba(28, 24, 21, 0.1);
+        }
+
+        .menu-search input {
+            border: none;
+            background: transparent;
+            padding: 8px 6px;
+            font-size: 13.5px;
+            color: var(--ink);
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 24px;
+            border-left: 5px solid var(--terracotta);
+            padding-left: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ================= MENU DISH CARDS GRID ================= */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .dish-card {
+            background: #FFFFFF;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(28, 24, 21, 0.07);
+            box-shadow: 0 10px 28px rgba(28, 24, 21, 0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(168, 56, 11, 0.14);
+        }
+
+        .dish-img-box {
+            position: relative;
+            height: 205px;
+            overflow: hidden;
+        }
+
+        .dish-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .dish-card:hover .dish-img-box img {
+            transform: scale(1.07);
+        }
+
+        .bestseller-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--terracotta);
+            color: #FFF8F0;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .diet-indicator {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            background: #FFFFFF;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .diet-indicator span {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .diet-veg { border: 2px solid var(--veg-green); }
+        .diet-veg span { background: var(--veg-green); }
+
+        .diet-nonveg { border: 2px solid var(--nonveg-red); }
+        .diet-nonveg span { background: var(--nonveg-red); }
+
+        .dish-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .dish-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .dish-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .dish-rating {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--terracotta);
+            background: var(--cream);
+            padding: 3px 8px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .dish-desc {
+            font-size: 13.5px;
+            color: var(--ink-muted);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        .dish-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid #F0EAE0;
+        }
+
+        .dish-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .add-btn {
+            background: var(--ink);
+            color: var(--cream);
+            border: none;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .add-btn:hover {
+            background: var(--terracotta);
+            transform: translateY(-2px);
+        }
+
+        .qty-stepper {
+            display: inline-flex;
+            align-items: center;
+            background: var(--terracotta);
+            color: #FFF8F0;
+            border-radius: 25px;
+            overflow: hidden;
+        }
+
+        .qty-stepper button {
+            background: transparent;
+            border: none;
+            color: #FFF8F0;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 6px 13px;
+            cursor: pointer;
+        }
+
+        .qty-stepper span {
+            font-size: 13px;
+            font-weight: 800;
+            padding: 0 4px;
+        }
+
+        /* ================= FLOATING CART BAR & SLIDE-OVER DRAWER ================= */
+        .floating-cart-bar {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: var(--ink);
+            color: #FFF8F0;
+            padding: 14px 28px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            box-shadow: 0 18px 42px rgba(28, 24, 21, 0.35);
+            z-index: 950;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .floating-cart-bar.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .view-cart-pill {
+            background: var(--terracotta);
+            color: #FFF8F0;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .cart-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 24, 21, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 1100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .cart-drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(420px, 92vw);
+            height: 100vh;
+            background: var(--cream);
+            z-index: 1200;
+            transform: translateX(100%);
+            transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -14px 0 40px rgba(0, 0, 0, 0.22);
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            padding: 22px 24px;
+            background: var(--terracotta);
+            color: #FFF8F0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drawer-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+        }
+
+        .close-drawer {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #FFF8F0;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .drawer-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .drawer-item {
+            background: #FFFFFF;
+            padding: 14px 16px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 14px rgba(28, 24, 21, 0.05);
+        }
+
+        .drawer-footer {
+            padding: 20px 24px;
+            background: #FFFFFF;
+            border-top: 1px solid #EAE2D3;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--ink);
+            color: #FFF8F0;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 12px;
+            transition: background 0.25s ease;
+        }
+
+        .checkout-btn:hover {
+            background: var(--terracotta);
+        }
+
+        @media (max-width: 980px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+            .restaurant-hero-inner { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Editorial Navigation Bar -->
+    <nav class="navbar">
+        <a href="home.html" class="brand-logo">
+            <svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="clocheGrad" x1="12" y1="14" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FF4518"/>
+                        <stop offset="55%" stop-color="#FF7A00"/>
+                        <stop offset="100%" stop-color="#FFB800"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="32" cy="14" r="3.2" fill="currentColor"/>
+                <circle cx="32" cy="36" r="20" fill="url(#clocheGrad)" stroke="currentColor" stroke-width="2.6"/>
+                <path d="M11 39C20 41 28 36 35 29" stroke="#FFF8F0" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M53 33C44 31 36 36 29 43" stroke="#1C1815" stroke-width="3.4" stroke-linecap="round"/>
+            </svg>
+            <div class="brand-wordmark">
+                <strong>CREVORA</strong>
+                <span>street & artisan kitchen</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="home.html#restaurants">Restaurants</a></li>
+            <li><a href="orders.jsp">My Orders</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button type="button" class="cart-btn" onclick="toggleCartDrawer(true)">
+                🛒 Cart (<span id="navCartCount">0</span>)
+            </button>
+            <a href="login.jsp" class="pill-cta">Login</a>
+        </div>
+    </nav>
+
+    <!-- Restaurant Hero Header -->
+    <header class="restaurant-hero">
+        <div class="restaurant-hero-inner">
+            <div>
+                <a href="home.html#restaurants" class="back-link">← Back to All Restaurants</a>
+                <h1 class="rest-title" id="restaurantTitle">Baan Street Kitchen</h1>
+                <p class="rest-cuisine" id="restaurantCuisine">Artisan Pad Thai, Wok Noodles, Thai & Asian Street Fare</p>
+                <div class="rest-meta-pills">
+                    <span class="meta-pill">★ 4.9 (420+ Ratings)</span>
+                    <span class="meta-pill">⏱ 25 mins delivery</span>
+                    <span class="meta-pill">📍 Indiranagar, Bengaluru</span>
+                    <span class="meta-pill">₹350 for two</span>
+                </div>
+            </div>
+            <div class="rest-banner-photo">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80" alt="Restaurant Interior">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Menu Section -->
+    <main class="menu-container">
+        <div class="filter-toolbar">
+            <div class="filter-pills">
+                <button type="button" class="filter-btn active" onclick="filterMenu('all', this)">All Dishes</button>
+                <button type="button" class="filter-btn" onclick="filterMenu('veg', this)">🟢 Pure Veg</button>
+                <button type="button" class="filter-btn" onclick="filterMenu('bestseller', this)">🔥 Bestsellers</button>
+                <button type="button" class="filter-btn" onclick="filterMenu('mains', this)">Signature Mains</button>
+                <button type="button" class="filter-btn" onclick="filterMenu('sides', this)">Sides & Drinks</button>
+            </div>
+
+            <div class="menu-search">
+                <span>🔍</span>
+                <input type="text" id="dishSearchInput" placeholder="Search dishes..." onkeyup="applyMenuFilters()">
+            </div>
+        </div>
+
+        <h2 class="section-heading">
+            <span>Signature Menu</span>
+            <span id="dishCountLabel" style="font-size: 14px; font-weight: 700; color: var(--terracotta);">6 dishes available</span>
+        </h2>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Dish 1 -->
+            <article class="dish-card" data-id="101" data-name="Royal Tiger Shrimp Pad Thai" data-price="349" data-diet="nonveg" data-cat="mains" data-bestseller="true">
+                <div class="dish-img-box">
+                    <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=600&q=80" alt="Royal Tiger Shrimp Pad Thai">
+                    <span class="bestseller-tag">Bestseller</span>
+                    <div class="diet-indicator diet-nonveg" title="Non-Veg"><span></span></div>
+                </div>
+                <div class="dish-body">
+                    <div>
+                        <div class="dish-title-row">
+                            <h3 class="dish-name">Royal Tiger Shrimp Pad Thai</h3>
+                            <span class="dish-rating">★ 4.9</span>
+                        </div>
+                        <p class="dish-desc">Wok-tossed flat rice noodles with seared tiger prawns, tamarind glaze, crushed roasted peanuts, bean sprouts, and fresh lime.</p>
+                    </div>
+                    <div class="dish-footer">
+                        <span class="dish-price">₹349</span>
+                        <div id="action-101">
+                            <button type="button" class="add-btn" onclick="addToCart(101)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Dish 2 -->
+            <article class="dish-card" data-id="102" data-name="Wood-Fired Margherita Burrata Pizza" data-price="399" data-diet="veg" data-cat="mains" data-bestseller="true">
+                <div class="dish-img-box">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Wood-Fired Margherita Burrata Pizza">
+                    <span class="bestseller-tag">Chef's Pick</span>
+                    <div class="diet-indicator diet-veg" title="Pure Veg"><span></span></div>
+                </div>
+                <div class="dish-body">
+                    <div>
+                        <div class="dish-title-row">
+                            <h3 class="dish-name">Wood-Fired Margherita Burrata</h3>
+                            <span class="dish-rating">★ 4.8</span>
+                        </div>
+                        <p class="dish-desc">San Marzano tomato sauce, hand-stretched sourdough crust, fresh basil leaves, cold-pressed olive oil, and creamy burrata.</p>
+                    </div>
+                    <div class="dish-footer">
+                        <span class="dish-price">₹399</span>
+                        <div id="action-102">
+                            <button type="button" class="add-btn" onclick="addToCart(102)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Dish 3 -->
+            <article class="dish-card" data-id="103" data-name="Hyderabadi Saffron Dum Biryani" data-price="329" data-diet="nonveg" data-cat="mains" data-bestseller="true">
+                <div class="dish-img-box">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" alt="Hyderabadi Saffron Dum Biryani">
+                    <span class="bestseller-tag">Bestseller</span>
+                    <div class="diet-indicator diet-nonveg" title="Non-Veg"><span></span></div>
+                </div>
+                <div class="dish-body">
+                    <div>
+                        <div class="dish-title-row">
+                            <h3 class="dish-name">Hyderabadi Saffron Dum Biryani</h3>
+                            <span class="dish-rating">★ 4.9</span>
+                        </div>
+                        <p class="dish-desc">Long-grain aged basmati slow-cooked in a sealed handi with aromatic spices, caramelized onions, mint, and roasted mirchi ka salan.</p>
+                    </div>
+                    <div class="dish-footer">
+                        <span class="dish-price">₹329</span>
+                        <div id="action-103">
+                            <button type="button" class="add-btn" onclick="addToCart(103)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Dish 4 -->
+            <article class="dish-card" data-id="104" data-name="Crispy Paneer & Chili Basil Bowl" data-price="279" data-diet="veg" data-cat="mains" data-bestseller="false">
+                <div class="dish-img-box">
+                    <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80" alt="Crispy Paneer & Chili Basil Bowl">
+                    <div class="diet-indicator diet-veg" title="Pure Veg"><span></span></div>
+                </div>
+                <div class="dish-body">
+                    <div>
+                        <div class="dish-title-row">
+                            <h3 class="dish-name">Crispy Paneer & Chili Basil Noodles</h3>
+                            <span class="dish-rating">★ 4.6</span>
+                        </div>
+                        <p class="dish-desc">Golden seared cottage cheese cubes tossed with Thai holy basil, bird's-eye chili, bell peppers, and wok-charred hakka noodles.</p>
+                    </div>
+                    <div class="dish-footer">
+                        <span class="dish-price">₹279</span>
+                        <div id="action-104">
+                            <button type="button" class="add-btn" onclick="addToCart(104)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Dish 5 -->
+            <article class="dish-card" data-id="105" data-name="Truffle Parmesan Garlic Knots" data-price="169" data-diet="veg" data-cat="sides" data-bestseller="false">
+                <div class="dish-img-box">
+                    <img src="https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=600&q=80" alt="Truffle Parmesan Garlic Knots">
+                    <div class="diet-indicator diet-veg" title="Pure Veg"><span></span></div>
+                </div>
+                <div class="dish-body">
+                    <div>
+                        <div class="dish-title-row">
+                            <h3 class="dish-name">Truffle Parmesan Garlic Knots</h3>
+                            <span class="dish-rating">★ 4.7</span>
+                        </div>
+                        <p class="dish-desc">Warm wood-fired dough knots brushed with roasted garlic herb butter, aged parmesan, and served with smoky marinara dip.</p>
+                    </div>
+                    <div class="dish-footer">
+                        <span class="dish-price">₹169</span>
+                        <div id="action-105">
+                            <button type="button" class="add-btn" onclick="addToCart(105)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Dish 6 -->
+            <article class="dish-card" data-id="106" data-name="Thai Lemongrass Iced Cooler" data-price="129" data-diet="veg" data-cat="sides" data-bestseller="true">
+                <div class="dish-img-box">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Thai Lemongrass Iced Cooler">
+                    <span class="bestseller-tag">Refreshing</span>
+                    <div class="diet-indicator diet-veg" title="Pure Veg"><span></span></div>
+                </div>
+                <div class="dish-body">
+                    <div>
+                        <div class="dish-title-row">
+                            <h3 class="dish-name">Thai Lemongrass & Kaffir Cooler</h3>
+                            <span class="dish-rating">★ 4.8</span>
+                        </div>
+                        <p class="dish-desc">Crushed fresh lemongrass, kaffir lime leaves, wildflower honey, and sparkling citrus served over crystal ice.</p>
+                    </div>
+                    <div class="dish-footer">
+                        <span class="dish-price">₹129</span>
+                        <div id="action-106">
+                            <button type="button" class="add-btn" onclick="addToCart(106)">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <!-- Floating Cart Summary Pill -->
+    <div class="floating-cart-bar" id="floatingCartBar">
+        <div>
+            <strong id="barItemCount">0 Items</strong> • <span id="barSubtotal">₹0</span>
+        </div>
+        <button type="button" class="view-cart-pill" onclick="toggleCartDrawer(true)">View Cart →</button>
+    </div>
+
+    <!-- Slide-Over Cart Drawer -->
+    <div class="cart-drawer-backdrop" id="cartBackdrop" onclick="toggleCartDrawer(false)"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3>Your Order</h3>
+            <button type="button" class="close-drawer" onclick="toggleCartDrawer(false)">✕</button>
+        </div>
+        <div class="drawer-items" id="drawerItems">
+            <p style="color: var(--ink-muted); text-align: center; margin-top: 40px;">Your cart is empty. Add a signature dish to begin!</p>
+        </div>
+        <div class="drawer-footer">
+            <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 800;">
+                <span>Subtotal</span>
+                <span id="drawerTotal">₹0</span>
+            </div>
+            <a href="cart.jsp" class="checkout-btn">Proceed to Checkout →</a>
+        </div>
+    </aside>
+
+    <script>
+        let activeFilter = 'all';
+        const cart = {}; // { id: { id, name, price, qty } }
+
+        // Read restaurantId from URL query string for preview context
+        const urlParams = new URLSearchParams(window.location.search);
+        const restId = urlParams.get('restaurantId');
+        const restaurantNames = {
+            '1': ['FlavorNest', 'Wood-Fired Pizza, Italian • Koramangala, Bengaluru'],
+            '2': ['SpiceGarden', 'Hyderabadi Biryani, North Indian • MG Road, Bengaluru'],
+            '4': ['Crevora Kitchen', 'North Indian, Tandoori, Kebabs • Indiranagar, Bengaluru']
+        };
+        if (restId && restaurantNames[restId]) {
+            document.getElementById('restaurantTitle').textContent = restaurantNames[restId][0];
+            document.getElementById('restaurantCuisine').textContent = restaurantNames[restId][1];
+        }
+
+        function filterMenu(filterType, btn) {
+            activeFilter = filterType;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            applyMenuFilters();
+        }
+
+        function applyMenuFilters() {
+            const query = document.getElementById('dishSearchInput').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.dish-card');
+            let visible = 0;
+
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                const diet = card.getAttribute('data-diet');
+                const cat = card.getAttribute('data-cat');
+                const best = card.getAttribute('data-bestseller') === 'true';
+
+                const matchesSearch = name.includes(query);
+                const matchesTag =
+                    activeFilter === 'all' ||
+                    (activeFilter === 'veg' && diet === 'veg') ||
+                    (activeFilter === 'bestseller' && best) ||
+                    (activeFilter === cat);
+
+                if (matchesSearch && matchesTag) {
+                    card.style.display = 'flex';
+                    visible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('dishCountLabel').textContent = visible + ' dish(es) available';
+        }
+
+        function addToCart(id) {
+            const card = document.querySelector(`.dish-card[data-id="${id}"]`);
+            if (!cart[id]) {
+                cart[id] = {
+                    id: id,
+                    name: card.getAttribute('data-name'),
+                    price: parseFloat(card.getAttribute('data-price')),
+                    qty: 0
+                };
+            }
+            cart[id].qty += 1;
+            renderCartUI();
+        }
+
+        function updateQty(id, delta) {
+            if (!cart[id]) return;
+            cart[id].qty += delta;
+            if (cart[id].qty <= 0) {
+                delete cart[id];
+            }
+            renderCartUI();
+        }
+
+        function renderCartUI() {
+            // Update card buttons
+            document.querySelectorAll('.dish-card').forEach(card => {
+                const id = card.getAttribute('data-id');
+                const slot = document.getElementById('action-' + id);
+                if (cart[id]) {
+                    slot.innerHTML = `
+                        <div class="qty-stepper">
+                            <button type="button" onclick="updateQty(${id}, -1)">−</button>
+                            <span>${cart[id].qty}</span>
+                            <button type="button" onclick="updateQty(${id}, 1)">+</button>
+                        </div>`;
+                } else {
+                    slot.innerHTML = `<button type="button" class="add-btn" onclick="addToCart(${id})">+ Add</button>`;
+                }
+            });
+
+            // Calculate totals & render drawer
+            let totalQty = 0;
+            let subtotal = 0;
+            const drawerItems = document.getElementById('drawerItems');
+            const items = Object.values(cart);
+
+            if (items.length === 0) {
+                drawerItems.innerHTML = '<p style="color: var(--ink-muted); text-align: center; margin-top: 40px;">Your cart is empty. Add a signature dish to begin!</p>';
+            } else {
+                drawerItems.innerHTML = items.map(item => {
+                    totalQty += item.qty;
+                    subtotal += item.price * item.qty;
+                    return `
+                        <div class="drawer-item">
+                            <div>
+                                <div style="font-weight: 700; font-size: 14.5px;">${item.name}</div>
+                                <div style="color: var(--terracotta); font-weight: 800; font-size: 13px;">₹${item.price * item.qty}</div>
+                            </div>
+                            <div class="qty-stepper">
+                                <button type="button" onclick="updateQty(${item.id}, -1)">−</button>
+                                <span>${item.qty}</span>
+                                <button type="button" onclick="updateQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>`;
+                }).join('');
+            }
+
+            document.getElementById('navCartCount').textContent = totalQty;
+            document.getElementById('barItemCount').textContent = totalQty + (totalQty === 1 ? ' Item' : ' Items');
+            document.getElementById('barSubtotal').textContent = '₹' + subtotal;
+            document.getElementById('drawerTotal').textContent = '₹' + subtotal;
+
+            const bar = document.getElementById('floatingCartBar');
+            if (totalQty > 0) {
+                bar.classList.add('visible');
+            } else {
+                bar.classList.remove('visible');
+            }
+        }
+
+        function toggleCartDrawer(open) {
+            document.getElementById('cartDrawer').classList.toggle('open', open);
+            document.getElementById('cartBackdrop').classList.toggle('open', open);
+        }
+    </script>
+</body>
+</html>
