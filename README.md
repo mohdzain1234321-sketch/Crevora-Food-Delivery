@@ -21,6 +21,7 @@
 **Crevora** is a full-stack web application designed around a clean **Model–View–Controller (MVC)** and **Data Access Object (DAO)** architecture.
 It connects three distinct user roles—**Customers**, **Super Admins**, and **Delivery Partners**—within a unified, session-secured workflow backed by a relational MySQL database.
 
+> 🎥 **Full End-to-End Product Demo:**  **https://lnkd.in/p/gWzedJEH**
 ---
 
 ## 🚀 Core Modules & Implemented Features
